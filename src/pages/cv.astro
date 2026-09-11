@@ -22,8 +22,35 @@ const { Content } = await render(cv);
 >
   <Header />
   <Breadcrumb />
-  <Main pageTitle={cv.data.title} class="app-prose">
+  <Main pageTitle={cv.data.title} showHeader={false} class="app-prose cv-prose">
     <Content />
   </Main>
   <Footer />
 </Layout>
+
+<style is:global>
+  .cv-prose > h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .cv-prose > h2::before {
+    width: 1.35em;
+    height: 1.35em;
+    flex: 0 0 auto;
+    background-color: var(--accent);
+    content: "";
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-size: contain;
+  }
+
+  .cv-prose > h2#教育背景::before {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 9 12 5 2 9l10 4 10-4v6'/%3E%3Cpath d='M6 10.6V16a6 3 0 0 0 12 0v-5.4'/%3E%3C/svg%3E");
+  }
+
+  .cv-prose > h2#工作与项目经历::before {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2'/%3E%3Cpath d='M3 6h18a1 1 0 0 1 1 1v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a1 1 0 0 1 1-1Z'/%3E%3Cpath d='M8 12h8'/%3E%3C/svg%3E");
+  }
+</style>

@@ -5,6 +5,7 @@ import Header from "@/components/Header.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
 import Main from "@/components/Main.astro";
 import Footer from "@/components/Footer.astro";
+import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
 import { publications } from "@/data/publications";
 import config from "@/config";
 
@@ -21,24 +22,33 @@ const locale = Astro.currentLocale ?? config.site.lang;
     pageTitle="Publications"
     pageDesc="Selected research in robotics, vehicle dynamics, planning, and control."
   >
-    <ol class="space-y-7">
+    <ol class="grid gap-3">
       {
         publications.map(publication => (
-          <li class="border-border border-b pb-7 last:border-0">
-            <p class="text-muted-foreground mb-1 text-sm">
-              {publication.year} · {publication.venue}
-            </p>
-            <h2 class="text-lg leading-7 font-semibold">
-              <a
-                href={getRelativeLocaleUrl(
-                  locale,
-                  `publication/${publication.slug}`
-                )}
-                class="hover:text-accent underline decoration-dashed underline-offset-4"
-              >
-                {publication.title}
-              </a>
-            </h2>
+          <li>
+            <a
+              href={getRelativeLocaleUrl(
+                locale,
+                `publication/${publication.slug}`
+              )}
+              class="border-muted hover:border-accent/60 hover:bg-muted/30 focus-visible:border-accent group grid grid-cols-[auto_1fr_auto] gap-x-4 gap-y-1 rounded-lg border p-4 transition-colors sm:grid-cols-[4rem_1fr_auto] sm:p-5"
+            >
+              <span class="text-accent pt-0.5 text-sm font-semibold tabular-nums">
+                {publication.year}
+              </span>
+              <span>
+                <h2 class="group-hover:text-accent text-foreground text-lg leading-7 font-semibold transition-colors">
+                  {publication.title}
+                </h2>
+                <span class="text-muted-foreground mt-1 block text-sm leading-6">
+                  {publication.venue}
+                </span>
+              </span>
+              <IconArrowRight
+                aria-hidden="true"
+                class="text-muted-foreground group-hover:text-accent mt-1 size-5 transition-all group-hover:translate-x-0.5"
+              />
+            </a>
           </li>
         ))
       }
