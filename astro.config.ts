@@ -18,13 +18,7 @@ export default defineConfig({
   site: config.site.url,
   base: "/shawncao.github.io",
   trailingSlash: "always",
-  integrations: [
-    mdx(),
-    sitemap({
-      filter: page =>
-        config.features?.showArchives !== false || !page.endsWith("/archives/"),
-    }),
-  ],
+  integrations: [mdx(), sitemap()],
   i18n: {
     locales: ["en"],
     defaultLocale: "en",

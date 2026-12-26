@@ -1,21 +1,33 @@
 ---
 title: "Curriculum Vitae"
-description: "曹晓旭的教育背景与工作、项目经历。"
+description: "Xiaoxu Cao’s education, work experience, and selected projects."
 ---
 
-## 教育背景
+## Experience and Projects
 
-- **浙江大学 · 机械工程学院 · 博士**，2013.09–2018.10
-- **美国密歇根大学安娜堡分校 · 机器人学院 · 助理研究员**，2016.11–2017.06
-- **浙江大学 · 机械工程学院 · 学士**，2009.09–2013.07
+- **XPENG** <span>Jan 2024 – Present</span>
+  _Algorithm Expert_
+  - Reinforcement learning for VLA 2.0 post-training
+  - Speed selection and speed profile planning
+- **Shanghai AI Laboratory** <span>Aug 2023 – Jan 2024</span>
+  _Junior Researcher_
+  - Joint prediction and planning
+- **SenseTime** <span>Sep 2018 – May 2023</span>
+  _Senior Algorithm Researcher_
+  - L2+ highway driving assistance
+  - Joint postdoctoral fellowship with the Shenzhen Institutes of Advanced Technology, Chinese Academy of Sciences
+- **Zhejiang University** <span>Sep 2013 – Oct 2018</span>
+  _Doctoral Researcher_
+  - Coordinated planning and control for underwater vehicles and robotic arms
 
-## 工作与项目经历
+## Education
 
-### 小鹏汽车 · 算法专家
-
-2024.01–至今
-
-#### VLA2.0 强化学习后训练
+- **Zhejiang University** <span>Sep 2013 – Oct 2018</span>
+  _PhD · School of Mechanical Engineering_
+- **University of Michigan, Ann Arbor** <span>Nov 2016 – Jun 2017</span>
+  _Assistant Researcher · Robotics_
+- **Zhejiang University** <span>Sep 2009 – Jul 2013</span>
+  _Bachelor’s degree · School of Mechanical Engineering_
 
 <!-- 项目详细说明暂不展示
 - **多目标 Reward**：设计涵盖安全、效率、居中和导航服从的多维度奖励框架，协调 VLA 量产对齐中的安全与效率目标。
@@ -25,39 +37,19 @@ description: "曹晓旭的教育背景与工作、项目经历。"
 - **DPO 偏好对齐**：将 DPO 引入驾驶决策，以人类偏好对替代显式奖励建模，降低奖励工程复杂度，改善安全与效率的平衡。
 -->
 
-#### 速度决策与速度规划算法
-
 <!-- 项目详细说明暂不展示
 - 基于 POMDP 决策规划算法，设计采样式交互博弈算法，推演多智能体联合轨迹，提升 Cut-in / Merge 场景下纵向决策的鲁棒性。
 - 在速度规划中引入前车概率预测，通过安全包络与舒适性的软硬约束分层优化，降低跟车急加减速频率。
 -->
 
-### 上海人工智能实验室 · 青年研究员
-
-2023.08–2024.01
-
-#### 预测规划一体化算法研究
-
 <!-- 项目详细说明暂不展示
 - 在 nuPlan 上提出 MCTS 与模仿学习联合框架，通过树搜索显式建模自车与周车交互，解决预测与规划的多模态耦合问题。
 -->
-
-### 商汤科技 · 高级算法研究员
-
-2018.09–2023.05 · 中国科学院深圳先进技术研究院校企联合博士后
-
-#### L2+ 高速巡航辅助驾驶功能开发
 
 <!-- 项目详细说明暂不展示
 - 主导 L2+ 高速功能软件架构设计与接口定义，完成拨杆变道、主动变道、上下匝道等功能开发，在商汤与合众联合项目上实现量产落地。
 - 面向量产计算平台 TDA4 SoC 的算力约束，通过计算图缓存复用与向量化改写优化规控算法，单帧计算效率提升 **40%**，满足实时部署要求。
 -->
-
-### 浙江大学 · 博士研究
-
-2013.09–2018.10
-
-#### 水下运载器与机械手系统协调规划控制
 
 <!-- 项目详细说明暂不展示
 - 面向水下机器人自主作业系统，研究改进 RRT 路径规划与非线性干扰观测器运动控制，并利用 GoogLeNet 实现水下障碍物位姿识别。

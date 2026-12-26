@@ -23,7 +23,7 @@ const navItems = [
     path: "/about",
     href: `${getRelativeLocaleUrl(locale, "")}#about`,
   },
-  { label: "Blogs", path: "/posts" },
+  { label: "Blog", path: "/posts" },
   { label: "CV", path: "/cv" },
   { label: "Publications", path: "/publications" },
 ];
@@ -43,18 +43,18 @@ const isActive = (path: string) => currentPath === path;
   class="app-layout flex flex-col items-center justify-between sm:flex-row"
 >
   <div
-    class="border-border bg-background relative flex w-full items-baseline justify-between border-b py-4 sm:items-center sm:py-6"
+    class="border-border bg-background relative flex w-full items-baseline justify-between border-b py-4 sm:items-center sm:py-4"
   >
     <a
       href={getRelativeLocaleUrl(locale, "")}
-      class="absolute py-1 text-xl leading-8 font-semibold whitespace-nowrap sm:static sm:my-auto sm:text-2xl sm:leading-none"
+      class="absolute py-1 text-xl leading-8 font-semibold whitespace-nowrap sm:static sm:my-auto sm:text-lg sm:leading-none"
     >
       {site.title}
     </a>
     <nav
       id="nav-menu"
       aria-label="Primary navigation"
-      class="flex w-full flex-col items-center sm:ms-2 sm:flex-row sm:justify-end"
+      class="flex w-full flex-col items-center text-sm sm:ms-2 sm:flex-row sm:justify-end"
     >
       <button
         id="menu-btn"

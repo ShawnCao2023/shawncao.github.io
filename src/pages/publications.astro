@@ -1,58 +1,108 @@
 ---
-import { getRelativeLocaleUrl } from "astro:i18n";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
-import Main from "@/components/Main.astro";
 import Footer from "@/components/Footer.astro";
-import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
+import PubCard from "@/components/PubCard.astro";
 import { publications } from "@/data/publications";
 import config from "@/config";
-
-const locale = Astro.currentLocale ?? config.site.lang;
+const topics = [...new Set(publications.flatMap(p => p.topics))];
 ---
 
 <Layout
   title={`Publications | ${config.site.title}`}
-  description="Selected publications by Xiaoxu Cao."
+  description="Research in robotics, vehicle dynamics, planning, and control."
 >
-  <Header />
-  <Breadcrumb />
-  <Main
-    pageTitle="Publications"
-    pageDesc="Selected research in robotics, vehicle dynamics, planning, and control."
-  >
-    <ol class="grid gap-3">
-      {
-        publications.map(publication => (
-          <li>
-            <a
-              href={getRelativeLocaleUrl(
-                locale,
-                `publication/${publication.slug}`
-              )}
-              class="border-muted hover:border-accent/60 hover:bg-muted/30 focus-visible:border-accent group grid grid-cols-[auto_1fr_auto] gap-x-4 gap-y-1 rounded-lg border p-4 transition-colors sm:grid-cols-[4rem_1fr_auto] sm:p-5"
-            >
-              <span class="text-accent pt-0.5 text-sm font-semibold tabular-nums">
-                {publication.year}
-              </span>
-              <span>
-                <h2 class="group-hover:text-accent text-foreground text-lg leading-7 font-semibold transition-colors">
-                  {publication.title}
-                </h2>
-                <span class="text-muted-foreground mt-1 block text-sm leading-6">
-                  {publication.venue}
-                </span>
-              </span>
-              <IconArrowRight
-                aria-hidden="true"
-                class="text-muted-foreground group-hover:text-accent mt-1 size-5 transition-all group-hover:translate-x-0.5"
-              />
-            </a>
-          </li>
-        ))
-      }
-    </ol>
-  </Main>
-  <Footer />
+  <Header /><Breadcrumb />
+  <main class="app-layout pt-8 pb-10" id="main-content">
+    <h1 class="text-2xl font-medium">Publications</h1>
+    <p class="mt-4">
+      Research in robotics, vehicle dynamics, planning, and control. <a
+        class="underline underline-offset-4"
+        href={config.site.profile}>ResearchGate ↗</a
+      >
+    </p>
+    <publication-list>
+      <select aria-label="Sort publications" class="bg-background my-5"
+        ><option value="new">Newest first</option><option value="old"
+          >Oldest first</option
+        ></select
+      >
+      <div
+        class="flex flex-wrap gap-2"
+        role="group"
+        aria-label="Filter by topic"
+      >
+        <button data-topic="" aria-pressed="true"
+          >All ({publications.length})</button
+        >
+        {
+          topics.map(topic => (
+            <button data-topic={topic} aria-pressed="false">
+              # {topic} (
+              {publications.filter(p => p.topics.includes(topic)).length})
+            </button>
+          ))
+        }
+      </div>
+      <div class="mt-6 grid gap-3" aria-live="polite" data-results>
+        {publications.map(pub => <PubCard pub={pub} />)}
+      </div>
+    </publication-list>
+  </main><Footer />
 </Layout>
+<style>
+  h1::after {
+    content: "";
+    display: block;
+    width: 2.2rem;
+    height: 2px;
+    background: var(--primary);
+    margin-top: 0.5rem;
+  }
+  button,
+  select {
+    border: 1px solid var(--border);
+    border-radius: 0.375rem;
+    font-size: 0.85rem;
+    padding: 0.12rem 0.55rem;
+  }
+  select {
+    padding: 0.45rem 0.8rem;
+  }
+  button:hover {
+    border-color: var(--primary);
+  }
+  button[aria-pressed="true"] {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+</style>
+<script>
+  class PublicationList extends HTMLElement {
+    connectedCallback() {
+      const results = this.querySelector<HTMLElement>("[data-results]")!;
+      const cards = Array.from(results.querySelectorAll("article"));
+      const sort = this.querySelector("select")!;
+      const buttons = this.querySelectorAll("button");
+      buttons.forEach(button => {
+        button.onclick = () => {
+          const topic = button.dataset.topic;
+          buttons.forEach(b =>
+            b.setAttribute("aria-pressed", String(b === button))
+          );
+          cards.forEach(card => {
+            card.hidden =
+              !!topic && !card.dataset.topics?.split("|").includes(topic);
+          });
+        };
+      });
+      sort.onchange = () =>
+        results.replaceChildren(
+          ...(sort.value === "new" ? cards : [...cards].reverse())
+        );
+    }
+  }
+  if (!customElements.get("publication-list"))
+    customElements.define("publication-list", PublicationList);
+</script>

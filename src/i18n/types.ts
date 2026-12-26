@@ -4,19 +4,13 @@ export interface UIStrings {
     posts: string;
     tags: string;
     about: string;
-    archives: string;
-    search: string;
   };
   post: {
     publishedAt: string;
     updatedAt: string;
-    sharePostIntro: string;
-    sharePostOn: string;
-    sharePostViaEmail: string;
     tagLabel: string;
     backToTop: string;
     goBack: string;
-    editPage: string;
     previousPost: string;
     nextPost: string;
   };
@@ -44,20 +38,12 @@ export interface UIStrings {
 
     postsTitle: string;
     postsDesc: string;
-
-    archivesTitle: string;
-    archivesDesc: string;
-
-    searchTitle: string;
-    searchDesc: string;
   };
   a11y: {
     skipToContent: string;
     openMenu: string;
     closeMenu: string;
     toggleTheme: string;
-    searchPlaceholder: string;
-    noResults: string;
     goToPreviousPage: string;
     goToNextPage: string;
   };

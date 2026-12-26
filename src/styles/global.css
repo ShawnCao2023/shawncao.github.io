@@ -23,7 +23,7 @@
 }
 
 @utility max-w-app {
-  @apply max-w-3xl;
+  @apply max-w-[46rem];
 }
 
 @utility app-layout {
@@ -35,5 +35,16 @@
 }
 
 :target {
-  scroll-margin-block: 1rem;
+  scroll-margin-block: 5rem 1rem;
+}
+
+header.app-layout {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+footer.app-layout {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
 }

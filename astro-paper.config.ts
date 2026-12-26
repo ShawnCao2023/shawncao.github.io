@@ -5,7 +5,7 @@ export default defineAstroPaperConfig({
     url: "https://shawncao2023.github.io",
     title: "Xiaoxu Cao",
     description:
-      "Personal website of Xiaoxu Cao, a motion planning and control specialist in autonomous driving.",
+      "Xiaoxu Cao studies agentic AI systems for scientific discovery, drawing on a background in robotics and autonomous driving.",
     author: "Xiaoxu Cao",
     profile: "https://www.researchgate.net/profile/Xiaoxu-Cao",
     ogImage: "profile.png",
@@ -15,16 +15,11 @@ export default defineAstroPaperConfig({
   },
   posts: {
     perPage: 4,
-    perIndex: 4,
     scheduledPostMargin: 15 * 60 * 1000,
   },
   features: {
     lightAndDarkMode: true,
-    dynamicOgImage: false,
-    showArchives: false,
     showBackButton: true,
-    editPost: { enabled: false },
-    search: false,
   },
   socials: [
     {
@@ -33,5 +28,4 @@ export default defineAstroPaperConfig({
       linkTitle: "Xiaoxu Cao on GitHub",
     },
   ],
-  shareLinks: [],
 });
