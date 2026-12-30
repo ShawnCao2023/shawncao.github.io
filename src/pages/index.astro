@@ -1,80 +1,29 @@
 ---
-import { getCollection, getEntry, render } from "astro:content";
+import { getCollection } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import Layout from "@/layouts/Layout.astro";
-import Header from "@/components/Header.astro";
-import Footer from "@/components/Footer.astro";
-import Socials from "@/components/Socials.astro";
+import Profile from "@/components/Profile.astro";
 import Section from "@/components/Section.astro";
 import PubCard from "@/components/PubCard.astro";
 import Card from "@/components/Card.astro";
-import { getAssetPath } from "@/utils/withBase";
+import { experience } from "@/data/experience";
 import { getSortedPosts } from "@/utils/getSortedPosts";
 import { publications } from "@/data/publications";
 import config from "@/config";
-const link = (path: string) =>
-  getRelativeLocaleUrl(Astro.currentLocale ?? config.site.lang, path);
-const xpengUrl = "https://www.xpeng.com/";
-const about = await getEntry("pages", "about");
-if (!about) throw new Error("Missing about page");
-const { Content } = await render(about);
-const posts = getSortedPosts(
-  await getCollection("posts", ({ data }) => !data.draft)
-).slice(0, 3);
+
+const locale = Astro.currentLocale ?? config.site.lang;
+const cvHref = getRelativeLocaleUrl(locale, "cv");
+const posts = getSortedPosts(await getCollection("posts")).slice(0, 3);
 ---
 
-<Layout>
-  <Header />
+<Layout footerAtBottom={false}>
   <main id="main-content" class="app-layout pb-10">
-    <section id="about" aria-label="About me">
-      <div class="profile-header">
-        <img
-          class="profile-avatar rounded-full object-cover object-top"
-          src={getAssetPath("profile.png")}
-          width="433"
-          height="575"
-          alt="Xiaoxu Cao"
-        />
-        <div class="profile-content text-center sm:text-left">
-          <div class="profile-heading">
-            <h1 class="justify-center sm:justify-start">Xiaoxu Cao</h1>
-            <p class="profile-othernames">
-              Algorithm Expert · <a href={xpengUrl}>XPENG</a>
-            </p>
-          </div>
-          <p class="profile-tagline font-medium">
-            Autonomous Systems &amp; AI for Science
-          </p>
-          <div class="profile-meta justify-center sm:justify-start">
-            <Socials />
-            <span>cxxzju [at] gmail.com</span>
-            <a href="https://www.researchgate.net/profile/Xiaoxu-Cao"
-              >ResearchGate ↗</a
-            >
-            <a href={link("cv")}>CV →</a>
-          </div>
-        </div>
-      </div>
-      <div class="mt-6 space-y-4 leading-7"><Content /></div>
-    </section>
-    <Section title="Experience" moreLink={link("cv")} moreText="full CV →">
+    <Profile {cvHref} />
+
+    <Section title="Experience" moreLink={cvHref} moreText="full CV →">
       <ul class="grid gap-3">
         {
-          [
-            ["2024 – Present", "XPENG", "Algorithm Expert", xpengUrl],
-            [
-              "2023 – 2024",
-              "Shanghai AI Lab",
-              "Junior Researcher",
-              "https://www.shlab.org.cn/",
-            ],
-            [
-              "2018 – 2023",
-              "SenseTime",
-              "Senior Algorithm Researcher",
-              "https://www.sensetime.com/cn/",
-            ],
-          ].map(([date, company, role, url]) => (
+          experience.map(({ date, company, role, url }) => (
             <li class="grid items-baseline sm:grid-cols-[9rem_1fr]">
               <span class="text-muted-foreground text-sm tabular-nums">
                 {date}
@@ -91,15 +40,15 @@ const posts = getSortedPosts(
       </ul>
     </Section>
     <Section
-      class="[&_h2]:after:hidden"
+      showUnderline={false}
       title="Selected Publications"
-      moreLink={link("publications")}
+      moreLink={getRelativeLocaleUrl(locale, "publications")}
     >
       {publications.slice(0, 2).map(pub => <PubCard pub={pub} />)}
     </Section>
     {
       posts.length > 0 && (
-        <Section title="Blog" moreLink={link("posts")}>
+        <Section title="Blog" moreLink={getRelativeLocaleUrl(locale, "posts")}>
           <ul class="[&>li]:my-0">
             {posts.map(post => (
               <Card {...post} variant="h3" />
@@ -109,83 +58,4 @@ const posts = getSortedPosts(
       )
     }
   </main>
-  <Footer noMarginTop />
 </Layout>
-<!-- Profile layout adapted from mychiffonn/website (Apache-2.0). -->
-<style>
-  #about {
-    margin-top: var(--space-s);
-    scroll-margin-top: 6rem;
-  }
-  #about a:hover {
-    color: var(--accent);
-    text-decoration-line: underline;
-  }
-
-  .profile-header {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--space-s);
-  }
-
-  .profile-avatar {
-    inline-size: 7rem;
-    block-size: 7rem;
-    align-self: center;
-  }
-
-  .profile-content {
-    align-self: center;
-    flex: 1;
-    display: grid;
-    gap: var(--space-xs);
-  }
-
-  .profile-meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-2xs) var(--space-s);
-    color: var(--muted-foreground);
-    font-size: var(--step--1);
-  }
-
-  .profile-heading {
-    display: grid;
-    gap: var(--space-2xs);
-  }
-
-  .profile-heading h1 {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-2xs);
-    margin: 0;
-    font-size: var(--step-3);
-    font-weight: var(--font-weight-bold);
-    line-height: var(--line-height-tight);
-  }
-
-  .profile-othernames {
-    color: var(--muted-foreground);
-    font-size: var(--step--1);
-  }
-
-  .profile-tagline {
-    color: var(--foreground);
-  }
-
-  @media (width >= 40rem) {
-    .profile-header {
-      flex-direction: row;
-      align-items: flex-start;
-    }
-
-    .profile-avatar {
-      inline-size: 12.5rem;
-      block-size: 12.5rem;
-      align-self: flex-start;
-    }
-  }
-</style>

@@ -3,24 +3,27 @@
 
 interface Props {
   title: string;
-  class?: string;
-  spacing?: "default" | "none";
+  showUnderline?: boolean;
   moreLink?: string;
   moreText?: string;
 }
 
 const {
-  class: className,
   title,
-  spacing = "default",
+  showUnderline = true,
   moreLink,
   moreText = "see all →",
 } = Astro.props;
 ---
 
-<section class:list={["section-block", className]} data-spacing={spacing}>
+<section class="section-block">
   <section-heading>
-    <h2 id={title.toLowerCase().replaceAll(" ", "-")}>{title}</h2>
+    <h2
+      class:list={{ "with-underline": showUnderline }}
+      id={title.toLowerCase().replaceAll(" ", "-")}
+    >
+      {title}
+    </h2>
     {
       moreLink && (
         <a href={moreLink} class="section-more">
@@ -38,10 +41,6 @@ const {
     flex-direction: column;
     gap: var(--space-s);
     margin-block-start: var(--space-l);
-  }
-
-  .section-block[data-spacing="none"] {
-    margin-block-start: 0;
   }
 
   section-heading {
@@ -84,7 +83,7 @@ const {
     transform: scale(0.82);
   }
 
-  h2::after {
+  .with-underline::after {
     content: "";
     position: absolute;
     inset-block-end: 0;

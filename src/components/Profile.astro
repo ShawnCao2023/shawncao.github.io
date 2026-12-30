@@ -1,0 +1,127 @@
+---
+import { getEntry, render } from "astro:content";
+import Socials from "./Socials.astro";
+import { experience } from "@/data/experience";
+import { getAssetPath } from "@/utils/withBase";
+import config from "@/config";
+
+interface Props {
+  cvHref: string;
+}
+
+const { cvHref } = Astro.props;
+const { site } = config;
+const [current] = experience;
+const about = await getEntry("pages", "about");
+if (!about) throw new Error("Missing about page");
+const { Content } = await render(about);
+---
+
+<section id="about" aria-label="About me">
+  <div class="profile-header">
+    <img
+      class="profile-avatar rounded-full object-cover object-top"
+      src={getAssetPath("profile.png")}
+      width="433"
+      height="575"
+      alt={site.author}
+    />
+    <div class="profile-content text-center sm:text-left">
+      <div class="profile-heading">
+        <h1 class="justify-center sm:justify-start">{site.author}</h1>
+        <p class="profile-role">
+          {current.role} · <a href={current.url}>{current.company}</a>
+        </p>
+      </div>
+      <p class="profile-tagline font-medium">
+        Autonomous Systems &amp; AI for Science
+      </p>
+      <div class="profile-meta justify-center sm:justify-start">
+        <Socials />
+        <span>cxxzju [at] gmail.com</span>
+        <a href={site.profile}>ResearchGate ↗</a>
+        <a href={cvHref}>CV →</a>
+      </div>
+    </div>
+  </div>
+  <div class="mt-6 space-y-4 leading-7"><Content /></div>
+</section>
+
+<!-- Profile layout adapted from mychiffonn/website (Apache-2.0). -->
+<style>
+  #about {
+    margin-top: var(--space-s);
+    scroll-margin-top: 6rem;
+  }
+  #about a:hover {
+    color: var(--accent);
+    text-decoration-line: underline;
+  }
+
+  .profile-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-s);
+  }
+
+  .profile-avatar {
+    inline-size: 7rem;
+    block-size: 7rem;
+    align-self: center;
+  }
+
+  .profile-content {
+    align-self: center;
+    flex: 1;
+    display: grid;
+    gap: var(--space-xs);
+  }
+
+  .profile-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2xs) var(--space-s);
+    color: var(--muted-foreground);
+    font-size: var(--step--1);
+  }
+
+  .profile-heading {
+    display: grid;
+    gap: var(--space-2xs);
+  }
+
+  .profile-heading h1 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2xs);
+    margin: 0;
+    font-size: var(--step-3);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-tight);
+  }
+
+  .profile-role {
+    color: var(--muted-foreground);
+    font-size: var(--step--1);
+  }
+
+  .profile-tagline {
+    color: var(--foreground);
+  }
+
+  @media (width >= 40rem) {
+    .profile-header {
+      flex-direction: row;
+      align-items: flex-start;
+    }
+
+    .profile-avatar {
+      inline-size: 12.5rem;
+      block-size: 12.5rem;
+      align-self: flex-start;
+    }
+  }
+</style>

@@ -3,6 +3,7 @@ export type Publication = {
   title: string;
   year: number;
   venue: string;
+  source: "arXiv" | "IEEE" | "DOI";
   url: string;
   coauthors: string;
   topics: string[];
@@ -20,6 +21,7 @@ export const publications: Publication[] = [
       "Autonomous Underwater Vehicle-Manipulator Systems Path Planning with RRTAUVMS Algorithm",
     year: 2021,
     venue: "arXiv",
+    source: "arXiv",
     url: "https://arxiv.org/abs/2109.05208",
     summary:
       "RRTAUVMS combines a rapidly exploring random tree with the kinematics of an underwater vehicle and its robotic arm. It samples joint configurations while steering the tree toward a goal in the workspace, improving planning efficiency compared with standard RRT.",
@@ -34,6 +36,7 @@ export const publications: Publication[] = [
     year: 2021,
     venue:
       "2021 IEEE International Conference on Real-time Computing and Robotics (RCAR)",
+    source: "IEEE",
     url: "https://ieeexplore.ieee.org/document/9517624",
   },
   {
@@ -45,6 +48,7 @@ export const publications: Publication[] = [
     year: 2017,
     venue:
       "Proceedings of the Institution of Mechanical Engineers, Part I: Journal of Systems and Control Engineering",
+    source: "DOI",
     url: "https://doi.org/10.1177/0959651817731250",
   },
   {
@@ -57,6 +61,7 @@ export const publications: Publication[] = [
     year: 2017,
     venue:
       "Proceedings of the Institution of Mechanical Engineers, Part I: Journal of Systems and Control Engineering",
+    source: "DOI",
     url: "https://doi.org/10.1177/0959651816683063",
   },
 ];

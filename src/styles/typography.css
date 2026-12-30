@@ -1,6 +1,12 @@
 @plugin "@tailwindcss/typography";
 
 @layer base {
+  .intro-question {
+    font-weight: var(--font-weight-bold);
+    text-decoration: underline 1px var(--underline-color);
+    text-underline-offset: 0.25em;
+  }
+
   /* ===== Override default Tailwind Typography styles ===== */
   .app-prose {
     @apply prose;

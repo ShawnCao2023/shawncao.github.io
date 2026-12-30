@@ -1,7 +1,9 @@
 ---
-import Snowfall from "@/components/Snowfall.astro";
 import { ClientRouter } from "astro:transitions";
 import { getRelativeLocaleUrl } from "astro:i18n";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import Snowfall from "@/components/Snowfall.astro";
 import { resolveDefaultOgImagePath } from "@/utils/resolveDefaultOgImagePath";
 import { getAssetPath } from "@/utils/withBase";
 import config from "@/config";
@@ -12,11 +14,13 @@ type Props = {
   description?: string;
   ogImage?: string;
   canonicalURL?: string;
+  footerAtBottom?: boolean;
 };
 
 const { site } = config;
 
 const {
+  footerAtBottom = true,
   title = site.title,
   description = site.description,
   ogImage = resolveDefaultOgImagePath(config),
@@ -114,7 +118,9 @@ const rssHref = getRelativeLocaleUrl(
     class="bg-background text-foreground selection:bg-accent/75 selection:text-accent-foreground flex min-h-svh flex-col font-sans leading-[1.65] antialiased"
   >
     <Snowfall />
+    <Header />
     <slot />
+    <Footer {footerAtBottom} />
     <script>
       import "@/scripts/theme";
     </script>

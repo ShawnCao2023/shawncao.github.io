@@ -1,22 +1,17 @@
 ---
-import type { HTMLAttributes } from "astro/types";
 import Socials from "./Socials.astro";
 import { useTranslations } from "@/i18n";
 
-type Props = {
-  noMarginTop?: boolean;
-} & HTMLAttributes<"footer">;
+interface Props {
+  footerAtBottom: boolean;
+}
 
-const { noMarginTop = false, class: className, ...attrs } = Astro.props;
-
+const { footerAtBottom } = Astro.props;
 const t = useTranslations(Astro.currentLocale);
 const currentYear = new Date().getFullYear();
 ---
 
-<footer
-  class:list={["app-layout", { "mt-auto": !noMarginTop }, className]}
-  {...attrs}
->
+<footer class:list={["app-layout", { "mt-auto": footerAtBottom }]}>
   <div
     class="border-border flex flex-col items-center justify-between border-t py-6 sm:flex-row-reverse sm:py-4"
   >

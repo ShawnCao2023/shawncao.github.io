@@ -1,10 +1,8 @@
 ---
 import { getEntry, render } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
-import Header from "@/components/Header.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
 import Main from "@/components/Main.astro";
-import Footer from "@/components/Footer.astro";
 import config from "@/config";
 
 const cv = await getEntry("pages", "cv");
@@ -20,12 +18,10 @@ const { Content } = await render(cv);
   title={`${cv.data.title} | ${config.site.title}`}
   description={cv.data.description}
 >
-  <Header />
   <Breadcrumb />
   <Main pageTitle={cv.data.title} showHeader={false} class="cv-prose">
     <Content />
   </Main>
-  <Footer />
 </Layout>
 
 <style is:global>

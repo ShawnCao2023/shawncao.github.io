@@ -4,24 +4,21 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 import type { Publication } from "@/data/publications";
 import { getAssetPath } from "@/utils/withBase";
 import config from "@/config";
+
 interface Props {
   pub: Publication;
 }
+
 const { pub } = Astro.props;
+const href = getRelativeLocaleUrl(
+  Astro.currentLocale ?? config.site.lang,
+  `publication/${pub.slug}`
+);
 ---
 
-<article
-  class="entry-card"
-  data-topics={pub.topics.join("|")}
-  data-year={pub.year}
->
+<article class="entry-card" data-topics={pub.topics.join("|")}>
   <h3 class="entry-card-title">
-    <a
-      href={getRelativeLocaleUrl(
-        Astro.currentLocale ?? config.site.lang,
-        "publication/" + pub.slug
-      )}>{pub.title}</a
-    >
+    <a href={href}>{pub.title}</a>
   </h3>
   <p class="text-muted-foreground">
     <span class="text-foreground font-semibold">{config.site.author}</span>, {
@@ -33,23 +30,13 @@ const { pub } = Astro.props;
     {
       pub.summary && (
         <details>
-          <>
-            <summary>Summary</summary>
-            <p>{pub.summary}</p>
-          </>
+          <summary>Summary</summary>
+          <p>{pub.summary}</p>
         </details>
       )
     }
     {pub.localPaper && <a href={getAssetPath(pub.localPaper)}>PDF ↗</a>}
-    <a href={pub.url}
-      >{
-        new URL(pub.url).hostname === "doi.org"
-          ? "DOI"
-          : pub.localPaper
-            ? "arXiv"
-            : "IEEE"
-      } ↗</a
-    >
+    <a href={pub.url}>{pub.source} ↗</a>
   </div>
   <ul class="flex flex-wrap gap-2">
     {pub.topics.map(topic => <li># {topic}</li>)}
@@ -60,7 +47,8 @@ const { pub } = Astro.props;
     display: flex;
     flex-direction: column;
     gap: var(--space-3xs);
-    padding-block: var(--space-2xs);
+    padding: var(--space-s);
+    border-radius: 0.75rem;
     font-size: var(--step--1);
   }
 
@@ -73,6 +61,8 @@ const { pub } = Astro.props;
     margin: 0;
     font-size: var(--step-0);
     line-height: 1.35;
+    font-weight: 700;
+    text-wrap: pretty;
   }
 
   .entry-card-title a {
@@ -84,24 +74,14 @@ const { pub } = Astro.props;
   }
 
   .entry-card-title a:is(:hover, :focus-visible) {
+    color: var(--accent);
     text-decoration-color: var(--underline-color);
   }
 
-  .entry-card {
-    padding: var(--space-s);
-    border: 1px solid transparent;
-    border-radius: 0.75rem;
+  .entry-card:is(:hover, :has(:focus-visible)) {
+    background: color-mix(in oklab, var(--foreground) 5%, var(--background));
   }
-  .entry-card:is(:hover, :focus-within) {
-    border-color: color-mix(in oklab, var(--primary) 65%, transparent);
-  }
-  .entry-card-title {
-    font-weight: 700;
-    text-wrap: pretty;
-  }
-  .entry-card-title a:is(:hover, :focus-visible) {
-    color: var(--accent);
-  }
+
   .actions {
     display: flex;
     align-items: flex-start;

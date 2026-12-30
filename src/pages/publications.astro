@@ -1,19 +1,23 @@
 ---
 import Layout from "@/layouts/Layout.astro";
-import Header from "@/components/Header.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
-import Footer from "@/components/Footer.astro";
 import PubCard from "@/components/PubCard.astro";
 import { publications } from "@/data/publications";
 import config from "@/config";
-const topics = [...new Set(publications.flatMap(p => p.topics))];
+
+const topicCounts = new Map<string, number>();
+for (const { topics } of publications) {
+  for (const topic of topics) {
+    topicCounts.set(topic, (topicCounts.get(topic) ?? 0) + 1);
+  }
+}
 ---
 
 <Layout
   title={`Publications | ${config.site.title}`}
   description="Research in robotics, vehicle dynamics, planning, and control."
 >
-  <Header /><Breadcrumb />
+  <Breadcrumb />
   <main class="app-layout pt-8 pb-10" id="main-content">
     <h1 class="text-2xl font-medium">Publications</h1>
     <p class="mt-4">
@@ -37,10 +41,9 @@ const topics = [...new Set(publications.flatMap(p => p.topics))];
           >All ({publications.length})</button
         >
         {
-          topics.map(topic => (
+          Array.from(topicCounts, ([topic, count]) => (
             <button data-topic={topic} aria-pressed="false">
-              # {topic} (
-              {publications.filter(p => p.topics.includes(topic)).length})
+              # {topic} ({count})
             </button>
           ))
         }
@@ -49,7 +52,7 @@ const topics = [...new Set(publications.flatMap(p => p.topics))];
         {publications.map(pub => <PubCard pub={pub} />)}
       </div>
     </publication-list>
-  </main><Footer />
+  </main>
 </Layout>
 <style>
   button,
