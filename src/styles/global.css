@@ -14,6 +14,9 @@
   a {
     text-decoration-color: var(--underline-color);
   }
+  strong > a:is(:hover, :focus-visible) {
+    @apply text-accent underline underline-offset-4;
+  }
   a,
   button,
   #main-content {

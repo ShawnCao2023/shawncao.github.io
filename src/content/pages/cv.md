@@ -5,14 +5,14 @@ description: "Xiaoxu Cao’s education, work experience, and selected projects."
 
 ## Experience and Projects
 
-- **XPENG** <span>Jan 2024 – Present</span>
+- **[XPENG](https://www.xpeng.com/)** <span>Jan 2024 – Present</span>
   _Algorithm Expert_
   - Reinforcement learning for VLA 2.0 post-training
   - Speed selection and speed profile planning
-- **Shanghai AI Laboratory** <span>Aug 2023 – Jan 2024</span>
+- **[Shanghai AI Lab](https://www.shlab.org.cn/)** <span>Aug 2023 – Jan 2024</span>
   _Junior Researcher_
   - Joint prediction and planning
-- **SenseTime** <span>Sep 2018 – May 2023</span>
+- **[SenseTime](https://www.sensetime.com/cn/)** <span>Sep 2018 – May 2023</span>
   _Senior Algorithm Researcher_
   - L2+ highway driving assistance
   - Joint postdoctoral fellowship with the Shenzhen Institutes of Advanced Technology, Chinese Academy of Sciences

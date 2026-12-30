@@ -14,6 +14,7 @@ import { publications } from "@/data/publications";
 import config from "@/config";
 const link = (path: string) =>
   getRelativeLocaleUrl(Astro.currentLocale ?? config.site.lang, path);
+const xpengUrl = "https://www.xpeng.com/";
 const about = await getEntry("pages", "about");
 if (!about) throw new Error("Missing about page");
 const { Content } = await render(about);
@@ -37,7 +38,9 @@ const posts = getSortedPosts(
         <div class="profile-content text-center sm:text-left">
           <div class="profile-heading">
             <h1 class="justify-center sm:justify-start">Xiaoxu Cao</h1>
-            <p class="profile-othernames">Algorithm Expert · XPENG</p>
+            <p class="profile-othernames">
+              Algorithm Expert · <a href={xpengUrl}>XPENG</a>
+            </p>
           </div>
           <p class="profile-tagline font-medium">
             Autonomous Systems &amp; AI for Science
@@ -58,16 +61,29 @@ const posts = getSortedPosts(
       <ul class="grid gap-3">
         {
           [
-            ["2024 – Present", "XPENG", "Algorithm Expert"],
-            ["2023 – 2024", "Shanghai AI Laboratory", "Junior Researcher"],
-            ["2018 – 2023", "SenseTime", "Senior Algorithm Researcher"],
-          ].map(([date, company, role]) => (
+            ["2024 – Present", "XPENG", "Algorithm Expert", xpengUrl],
+            [
+              "2023 – 2024",
+              "Shanghai AI Lab",
+              "Junior Researcher",
+              "https://www.shlab.org.cn/",
+            ],
+            [
+              "2018 – 2023",
+              "SenseTime",
+              "Senior Algorithm Researcher",
+              "https://www.sensetime.com/cn/",
+            ],
+          ].map(([date, company, role, url]) => (
             <li class="grid items-baseline sm:grid-cols-[9rem_1fr]">
               <span class="text-muted-foreground text-sm tabular-nums">
                 {date}
               </span>
               <div>
-                <strong class="font-semibold">{company}</strong> · {role}
+                <strong class="font-semibold">
+                  <a href={url}>{company}</a>
+                </strong>{" "}
+                · {role}
               </div>
             </li>
           ))
