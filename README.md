@@ -1,6 +1,6 @@
 # Xiaoxu Cao — personal website
 
-Personal academic website using the profile, section and design styles adapted from [Astro Scholar](https://github.com/mychiffonn/website) (Apache-2.0, see LICENSE-Astro-Scholar), with DM Sans (OFL), built with [AstroPaper](https://github.com/satnaing/astro-paper) and Astro.
+Personal academic website using the profile, section and design styles adapted from [Astro Scholar](https://github.com/mychiffonn/website) (Apache-2.0, see LICENSE-Astro-Scholar), with system fonts for Latin and Chinese text, built with [AstroPaper](https://github.com/satnaing/astro-paper) and Astro.
 
 ## Local preview
 

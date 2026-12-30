@@ -1,0 +1,113 @@
+---
+const flakes = Array.from({ length: 48 }, (_, i) => {
+  // Stagger both sides so the viewport already has snow on first paint.
+  const depth = ((i * 13) % 23) / 22;
+  const duration = 26 - depth * 13;
+  return {
+    crystal: i % 3 === 0,
+    style: {
+      "--offset": (0.06 + ((i * 17) % 47) / 53).toFixed(3),
+      "--fall": duration.toFixed(2) + "s",
+      "--delay": ((-duration * ((i * 19) % 48)) / 48).toFixed(2) + "s",
+      "--sway": 3 + (i % 5) * 0.65 + "s",
+      width: Math.round(i % 3 === 0 ? 10 + depth * 10 : 2 + depth * 3) + "px",
+      opacity: (0.28 + depth * 0.34).toFixed(2),
+    },
+  };
+});
+---
+
+<div class="snowfall" aria-hidden="true" transition:persist="snowfall">
+  <svg width="0" height="0">
+    <symbol id="snow-crystal" viewBox="0 0 24 24">
+      <path
+        d="M12 1v22 M8.5 4 12 7.5 15.5 4 M8.5 20 12 16.5 15.5 20"
+        id="snow-branch"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"></path>
+      <use href="#snow-branch" transform="rotate(60 12 12)"></use>
+      <use href="#snow-branch" transform="rotate(120 12 12)"></use>
+    </symbol>
+  </svg>
+  {
+    flakes.map(({ crystal, style }) => (
+      <span style={style}>
+        {crystal && (
+          <svg viewBox="0 0 24 24">
+            <use href="#snow-crystal" />
+          </svg>
+        )}
+      </span>
+    ))
+  }
+</div>
+
+<style>
+  .snowfall {
+    --gutter: max(9vw, (100vw - 46rem) / 2);
+    --drift: min(1.6vw, 24px);
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    color: light-dark(#7c9bb4, #e2efff);
+  }
+
+  span {
+    position: absolute;
+    top: -24px;
+    left: calc(var(--gutter) * var(--offset));
+    aspect-ratio: 1;
+    animation:
+      fall var(--fall) linear var(--delay) infinite,
+      sway var(--sway) ease-in-out var(--delay) infinite alternate;
+  }
+
+  span:nth-of-type(even) {
+    left: auto;
+    right: calc(var(--gutter) * var(--offset));
+  }
+
+  span:empty {
+    background: currentColor;
+    border-radius: 50%;
+  }
+
+  @keyframes fall {
+    to {
+      translate: 0 calc(100dvh + 48px);
+    }
+  }
+
+  @keyframes sway {
+    from {
+      transform: translateX(calc(-1 * var(--drift))) rotate(-35deg);
+    }
+    to {
+      transform: translateX(var(--drift)) rotate(55deg);
+    }
+  }
+
+  @media (max-width: 56rem) {
+    .snowfall {
+      mask-image: linear-gradient(to right, black, transparent 12% 88%, black);
+    }
+    span:nth-of-type(n + 21) {
+      display: none;
+    }
+  }
+
+  :global(body:has(#snow-toggle:not(:checked))) .snowfall {
+    display: none;
+  }
+
+  @media print, (prefers-reduced-motion: reduce) {
+    .snowfall {
+      display: none;
+    }
+  }
+</style>

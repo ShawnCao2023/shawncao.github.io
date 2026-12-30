@@ -52,14 +52,6 @@ const topics = [...new Set(publications.flatMap(p => p.topics))];
   </main><Footer />
 </Layout>
 <style>
-  h1::after {
-    content: "";
-    display: block;
-    width: 2.2rem;
-    height: 2px;
-    background: var(--primary);
-    margin-top: 0.5rem;
-  }
   button,
   select {
     border: 1px solid var(--border);

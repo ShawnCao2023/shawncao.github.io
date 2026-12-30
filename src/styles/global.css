@@ -11,6 +11,9 @@
     scrollbar-width: auto;
     scrollbar-color: var(--color-muted) transparent;
   }
+  a {
+    text-decoration-color: var(--underline-color);
+  }
   a,
   button,
   #main-content {
@@ -31,7 +34,7 @@
 }
 
 @utility active-nav {
-  @apply underline decoration-wavy decoration-2 underline-offset-8;
+  @apply underline decoration-2 underline-offset-8;
 }
 
 :target {

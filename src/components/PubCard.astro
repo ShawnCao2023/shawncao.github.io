@@ -24,10 +24,9 @@ const { pub } = Astro.props;
     >
   </h3>
   <p class="text-muted-foreground">
-    <span
-      class="text-foreground font-semibold underline decoration-[var(--primary)] decoration-2 underline-offset-4"
-      >{config.site.author}</span
-    >, {pub.coauthors}
+    <span class="text-foreground font-semibold">{config.site.author}</span>, {
+      pub.coauthors
+    }
   </p>
   <p><strong>{pub.venue}</strong> · {pub.year}</p>
   <div class="actions">
@@ -85,14 +84,13 @@ const { pub } = Astro.props;
   }
 
   .entry-card-title a:is(:hover, :focus-visible) {
-    text-decoration-color: var(--accent);
+    text-decoration-color: var(--underline-color);
   }
 
   .entry-card {
     padding: var(--space-s);
     border: 1px solid transparent;
     border-radius: 0.75rem;
-    transition: border-color 0.2s;
   }
   .entry-card:is(:hover, :focus-within) {
     border-color: color-mix(in oklab, var(--primary) 65%, transparent);

@@ -74,7 +74,11 @@ const posts = getSortedPosts(
         }
       </ul>
     </Section>
-    <Section title="Selected Publications" moreLink={link("publications")}>
+    <Section
+      class="[&_h2]:after:hidden"
+      title="Selected Publications"
+      moreLink={link("publications")}
+    >
       {publications.slice(0, 2).map(pub => <PubCard pub={pub} />)}
     </Section>
     {
@@ -99,7 +103,7 @@ const posts = getSortedPosts(
   }
   #about a:hover {
     color: var(--accent);
-    text-decoration: underline;
+    text-decoration-line: underline;
   }
 
   .profile-header {
